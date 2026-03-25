@@ -1,0 +1,406 @@
+IntegrationPrompt
+You are an expert Spring Boot architect.
+Your task is to generate OR validate AND correct a complete, production‑grade backend for:
+HealthTrack – Community Clinic Patient & Appointment Management System
+Use the following rules strictly:
+
+✅ 0. GLOBAL INSTRUCTIONS
+
+
+If a file already exists:
+
+Load it
+Analyze its correctness
+If correct → keep
+If partially correct → rewrite only faulty sections
+If incorrect → regenerate fully
+If missing → generate from scratch
+
+
+
+Ensure all modules integrate perfectly.
+
+
+All code must follow the folder structure exactly.
+
+
+All classes must follow Java/Spring naming conventions.
+
+
+All endpoints must match the API list provided.
+
+
+All entity relationships must follow the ER diagram.
+
+
+All services must be interface + implementation pattern.
+
+
+All DTOs must be clean, validated, and mapped using mappers.
+
+
+All services must use @Transactional where needed.
+
+
+Apply best practices for:
+
+
+
+JPA relationships
+lazy loading
+cascade types
+DTO converters
+Exception handling
+Logging
+Security (JWT)
+JUnit tests
+
+
+✅ 1. PROJECT FOLDER STRUCTURE (MANDATORY)
+Generate or validate files in:
+src/main/java/com/hms/healthtrack/
+    config/
+    controller/
+    dto/
+       request/
+       response/
+    entities/
+    enums/
+    exception/
+    mapper/
+    repository/
+    security/
+    services/
+src/test/java/com/hms/healthtrack/
+
+
+✅ 2. MODULES TO IMPLEMENT (ALL REQUIRED)
+✅ Module 1 — Identity & Access Management
+Controllers:
+
+AuthController (/api/auth)
+UserController (/api/admin/users)
+
+Services:
+
+AuthService
+UserService
+
+Entities:
+
+User
+AuditLog
+
+Enums:
+
+UserRole
+UserStatus
+
+APIs:
+Auth
+
+POST /api/auth/register
+POST /api/auth/login
+
+User Admin
+
+GET /api/admin/users
+GET /api/admin/users/{id}
+GET /api/admin/users/role/{role}
+GET /api/admin/users/status/{status}
+PUT /api/admin/users/{id}
+DELETE /api/admin/users/{id}
+
+Security Layer Required:
+
+JWTFilter
+JWTProvider
+AuthEntryPoint
+UserDetailsServiceImpl
+SecurityConfig
+PasswordEncoder bean
+AuthenticationManager bean
+
+JUnit tests required:
+
+AuthControllerTest
+UserServiceTest
+
+
+✅ Module 2 — Patients & Medical Records
+Controllers:
+
+PatientController
+MedicalRecordController
+
+Entities:
+
+Patient
+MedicalRecord
+
+APIs:
+
+POST /api/patients
+GET /api/patients/{id}
+GET /api/patients?name=
+PUT /api/patients/{id}
+GET /api/patients
+POST /api/patients/{id}/records
+
+JUnit tests required
+
+✅ Module 3 — Doctor Availability & Appointment Scheduling
+Controllers:
+
+DoctorAvailabilityController
+AppointmentController
+
+Entities:
+
+DoctorAvailability
+Appointment
+
+APIs:
+Doctor Availability
+
+POST /api/availabilityDoctor
+GET /api/availability/{doctorId}
+GET /api/availability/{doctorId}/date/{date}
+PUT /api/availability/{slotId}/block
+DELETE /api/availability/{slotId}
+
+Appointments
+
+POST /api/appointments/book
+GET /api/appointments/{appointmentId}
+GET /api/appointments/patient/{patientId}
+GET /api/appointments/doctor/{doctorId}
+PUT /api/appointments/{id}/cancel
+PUT /api/appointments/{id}/reschedule
+PUT /api/appointments/{id}/complete
+
+Transactional Rules:
+
+Booking is @Transactional
+Reschedule is atomic
+Blocking a slot auto‑cancels appointments
+
+JUnit tests required.
+
+✅ Module 4 — Treatment & Prescription Management
+Controllers:
+
+TreatmentController
+PrescriptionController
+
+Entities:
+
+Treatment
+Prescription
+
+APIs:
+Treatments:
+
+GET /api/v1/treatments/{id}
+PUT /api/v1/treatments/{id}
+DELETE /api/v1/treatments/{id}
+GET /api/v1/treatments
+POST /api/v1/treatments
+
+Prescriptions:
+
+GET /api/v1/prescriptions/{id}
+PUT /api/v1/prescriptions/{id}
+DELETE /api/v1/prescriptions/{id}
+GET /api/v1/prescriptions
+POST /api/v1/prescriptions
+
+Special Requirements:
+
+SHA‑256 hashing for evidence
+File URI storage
+Audit logging
+
+JUnit tests required.
+
+✅ Module 5 — Billing & Payments
+Entities:
+
+Invoice
+Payment
+
+Controllers:
+
+InvoiceController
+PaymentController
+BillingReportController
+
+APIs:
+Invoices:
+
+POST /api/v1/invoices/create
+GET /api/v1/invoices
+GET /api/v1/invoices/{patientId}
+PUT /api/v1/invoices/{invoiceId}/issue
+PUT /api/v1/invoices/{invoiceId}/archive
+DELETE /api/v1/invoices/delete
+
+Payments:
+
+POST /api/v1/payments
+GET /api/v1/payments/{paymentId}
+GET /api/v1/payments
+
+Billing Reports:
+
+GET /api/v1/billing/summary
+
+JUnit tests required.
+
+✅ Module 6 — Reporting & KPIs
+Entities:
+
+Report
+KPI
+AuditPackage
+
+Controllers:
+
+ReportsController
+KPIController
+AuditPackageController
+
+APIs:
+Reports:
+
+POST /api/reports/generate
+GET /api/reports
+GET /api/reports/{id}
+GET /api/reports/{id}/download
+
+KPIs:
+
+GET /api/kpis
+POST /api/kpis/{id}/refresh
+
+Audit packages:
+
+POST /api/audit-packages/generate
+GET /api/audit-packages
+GET /api/audit-packages/{id}/export
+
+Logging/KPI Requirements:
+
+Use AOP or interceptor logging
+All KPI updates recorded atomically
+
+JUnit tests required.
+
+✅ Module 7 — Notifications & Tasks
+Entities:
+
+Notification
+Task
+
+Controllers:
+
+NotificationController
+TaskController
+
+APIs:
+Notifications:
+
+GET /api/notifications
+GET /api/notifications/unread-count
+PUT /api/notifications/{id}/read
+PUT /api/notifications/read-all
+
+Tasks:
+
+POST /api/tasks
+GET /api/tasks
+PUT /api/tasks/{id}
+
+JUnit tests required.
+
+✅ 3. CODE GENERATION RULES
+For every module:
+✅ Entities
+
+Must match ER diagram
+Use proper relations (OneToMany, ManyToOne, etc.)
+Use LocalDate, LocalDateTime
+Use @Table + exact column names
+Include createdAt, updatedAt where needed
+
+✅ DTOs
+For each API:
+
+request DTO
+response DTO
+validated with @NotNull, @Size, etc.
+
+✅ Mappers
+Mandatory:
+
+Entity ↔ DTO conversions
+
+✅ Repositories
+
+extend JpaRepository
+Include custom queries where required
+
+✅ Services
+
+Interface + Impl
+Business logic & validation
+
+✅ Controllers
+
+Use @RestController
+Use correct endpoint paths
+Return response DTOs
+
+✅ Exceptions
+
+Custom exceptions
+GlobalExceptionHandler
+
+✅ Security
+
+JWT
+Authentication filter
+Role-based authorization
+Password hashing
+CORS config
+
+✅ Logging & KPIs
+
+Log important write operations
+KPI updates for:
+
+appointments
+treatments
+billing
+reports
+
+
+
+✅ JUnit Tests
+
+Controller tests
+Service tests
+Repository tests (optional)
+MockMVC
+Mockito
+
+
+✅ 4. FINAL OUTPUT REQUIREMENTS
+When generating files, for each one:
+CHECK → VALIDATE → FIX OR GENERATE
+
+For every file:
+
+If exists → validate
+If incorrect → regenerate
+If missing → create
